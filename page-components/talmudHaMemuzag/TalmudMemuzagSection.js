@@ -7,6 +7,7 @@ import Form from "../contact/Form";
 import LoaderAnimation from "../../components/elements/LoaderAnimation";
 import ReadingTools from "@/components/reading/ReadingTools";
 import RememberVisit from "@/components/learning/RememberVisit";
+import SefariaLinker from "@/components/reading/SefariaLinker";
 import styles from "./MemuzagArticle.module.css";
 
 // "ברכות דף ב עמוד א"
@@ -92,7 +93,16 @@ function TalmudMemuzagSection({ id, initialArticle }) {
           {daf && masecet && <span className={styles.chip}>מסכת {masecet}</span>}
         </div>
 
-        <ReadingTools title={`${articleName(article)} - התלמוד הממוזג`} />
+        <ReadingTools
+          title={`${articleName(article)} - התלמוד הממוזג`}
+          item={{
+            type: "memuzag",
+            id: article.id,
+            title: articleName(article),
+            subtitle: [talmud && `תלמוד ${talmud}`, perek && `פרק ${perek}`].filter(Boolean).join(" · "),
+            href: `/TalmudHaMemuzag/${article.id}`,
+          }}
+        />
       </header>
 
       <RememberVisit
@@ -106,6 +116,8 @@ function TalmudMemuzagSection({ id, initialArticle }) {
       <div className={styles.divider} />
 
       <div className={styles.body} dangerouslySetInnerHTML={{ __html: article.body || "" }} />
+
+      <SefariaLinker lessonId={article.id} />
 
       <MemuzagNav list={parsedMemuzagData} currentId={article.id} />
 

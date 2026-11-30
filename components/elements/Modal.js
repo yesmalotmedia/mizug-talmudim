@@ -1,114 +1,118 @@
 "use client";
-import React, { useContext, useEffect, useState } from "react";
-import { AppContext } from "@/app/providers";
-import Button from "./Button";
+// "הקדשת שיעור": כפתור קטן בפינה השמאלית התחתונה, שפותח טופס קצר.
+// קודם זה היה חלון שנפתח מעצמו מעל התוכן בגלילה (בטלפון כיסה חצי מסך), והטופס לא שלח כלום:
+// הכפתור "חזרו אלי" היה div בלי פעולה. עכשיו הבקשה נשלחת ב-EmailJS לאותה תיבה כמו טופס צור קשר.
+import React, { useEffect, useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
+import styles from "./Modal.module.css";
+
+const EMAILJS = { service: "service_oktpopo", template: "template_xaadncq", publicKey: "6nT-r6G4qY9-xawTb" };
 
 export default function Modal() {
-  const { colors, bgColors, isMobile } = useContext(AppContext);
-  const [isVisible, setIsVisible] = useState(false); // State to manage visibility
-  const [isShrink, setIsShrink] = useState(false); // State to manage shrink
-
-  const styles = {
-    form: {
-      background: colors.darkBlue,
-      width: isShrink ? (isMobile ? 80 : 150) : isMobile ? "40vmax" : 500,
-      height: isShrink ? (isMobile ? 80 : 150) : isMobile ? "340px" : "",
-      display: "flex",
-      flexDirection: "column",
-      padding: 30,
-      position: "fixed",
-      left: isShrink ? (isMobile ? 60 : 100) : isMobile ? "50%" : 300,
-      transform: "translateX(-50%)",
-      bottom: isShrink ? (isMobile ? 110 : 50) : isMobile ? 20 : 200,
-      borderRadius: isShrink ? "50%" : 30,
-      zIndex: 999,
-      opacity: isVisible ? 1 : 0, // Set opacity based on visibility state
-      transition: "all 0.3s", // Add transition effect
-      border: "solid white 1px",
-      boxShadow: "rgba(99, 99, 99, 0.2) 0px 10px 20px 0px",
-    },
-    label: {
-      fontSize: isShrink ? (isMobile ? 12 : 20) : 30,
-      fontWeight: 600,
-      color: colors.white,
-      cursor: isShrink ? "pointer" : "auto",
-      textAlign: "center",
-      margin: isShrink ? (isMobile ? "-20px -10px 0 0" : "") : "",
-    },
-    inputContainer: {
-      display: "flex",
-      flexDirection: isMobile ? "column" : "row",
-      justifyContent: "space-between",
-      marginBottom: 30,
-    },
-    input: {
-      outline: "none",
-      border: "none",
-      padding: 10,
-      borderRadius: 30,
-      width: isMobile ? "auto" : 210,
-      marginTop: 20,
-      fontSize: 20,
-      fontWeight: 600,
-    },
-    closeButton: {
-      position: "absolute",
-      top: -30,
-      right: 0,
-      color: colors.darkBlue,
-      border: "none",
-      cursor: "pointer",
-      padding: 5,
-      borderRadius: "50%",
-      fontSize: 20,
-      fontWeight: 700,
-    },
-  };
+  const [open, setOpen] = useState(false);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [error, setError] = useState("");
+  const firstRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (!isVisible && window.scrollY > 100) {
-        setIsVisible(true);
-      } else if (!isShrink && isVisible && window.scrollY > 350) {
-        setIsShrink(true);
-      }
-    };
+    if (!open) return;
+    firstRef.current?.focus();
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [isVisible, isShrink]);
+  async function submit(e) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const name = form.fullname.value.trim(); // לא form.name: זה השם של הטופס עצמו
+    const phone = form.phone.value.trim();
+    const text = form.dedication.value.trim();
+    if (!name || phone.replace(/\D/g, "").length < 9) {
+      setError("נא למלא שם ומספר טלפון");
+      return;
+    }
+    if (form.website.value) return setStatus("sent"); // מלכודת לבוטים
+    setStatus("sending");
+    setError("");
+    try {
+      await emailjs.send(
+        EMAILJS.service,
+        EMAILJS.template,
+        {
+          user_name: name,
+          user_email: phone,
+          lesson_name: "בקשה להקדשת שיעור",
+          message: `בקשה להקדשת שיעור / הנצחה\nשם: ${name}\nטלפון: ${phone}\n${text ? `נוסח ההקדשה: ${text}\n` : ""}\nנשלח מהדף: ${location.href}`,
+        },
+        EMAILJS.publicKey
+      );
+      setStatus("sent");
+    } catch (err) {
+      setStatus("error");
+      setError(err?.text || "השליחה נכשלה. נסו שוב, או התקשרו 052-6146659.");
+    }
+  }
 
   return (
     <>
-      {isVisible && ( // Conditionally render the form
-        <form style={styles.form}>
-          {!isShrink && (
-            <div style={styles.closeButton} onClick={() => setIsShrink(true)}>
-              X
-            </div>
-          )}
-          <label onClick={() => setIsShrink(false)} style={styles.label}>
-            רוצים להקדיש שיעור? להנציח?
-          </label>
-          {!isShrink && (
-            <div style={styles.inputContainer}>
-              <input style={styles.input} type="text" placeholder=" שם " />
-              <input style={styles.input} type="text" placeholder=" טלפון " />
-            </div>
-          )}
-          {!isShrink && (
-            <Button
-              bgColor={bgColors.orangeGradient}
-              color={colors.white}
-              borderRadius={30}
-              fontWeight={600}
-              fontSize={20}
-              title=" חזרו אלי "
-              hoveredBgColor={bgColors.azureGradient}
-            />
-          )}
-        </form>
+      <button type="button" className={styles.trigger} onClick={() => setOpen(true)} aria-haspopup="dialog">
+        <span aria-hidden="true">🕯️</span> הקדשת שיעור
+      </button>
+
+      {open && (
+        <div className={styles.backdrop} onMouseDown={(e) => e.target === e.currentTarget && setOpen(false)}>
+          <div className={styles.panel} role="dialog" aria-modal="true" aria-labelledby="dedication-title">
+            <button type="button" className={styles.close} onClick={() => setOpen(false)} aria-label="סגירה">
+              ×
+            </button>
+            <h2 id="dedication-title" className={styles.title}>
+              רוצים להקדיש שיעור? להנציח?
+            </h2>
+
+            {status === "sent" ? (
+              <div className={styles.thanks} role="status">
+                <p>
+                  <strong>תודה רבה!</strong> הבקשה התקבלה, ונחזור אליכם בהקדם.
+                </p>
+                <button type="button" className={styles.submit} onClick={() => setOpen(false)}>
+                  סגירה
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={submit} noValidate>
+                <p className={styles.intro}>השאירו פרטים ונחזור אליכם לתאם את ההקדשה.</p>
+                <label className={styles.label} htmlFor="ded-name">
+                  שם
+                </label>
+                <input id="ded-name" name="fullname" ref={firstRef} className={styles.input} autoComplete="name" maxLength={80} />
+                <label className={styles.label} htmlFor="ded-phone">
+                  טלפון
+                </label>
+                <input id="ded-phone" name="phone" type="tel" dir="ltr" className={styles.input} autoComplete="tel" maxLength={20} />
+                <label className={styles.label} htmlFor="ded-text">
+                  נוסח ההקדשה <span className={styles.optional}>(לא חובה)</span>
+                </label>
+                <input
+                  id="ded-text"
+                  name="dedication"
+                  className={styles.input}
+                  maxLength={200}
+                  placeholder="לעילוי נשמת / לרפואת / להצלחת..."
+                />
+                <input name="website" className={styles.honeypot} tabIndex={-1} autoComplete="off" aria-hidden="true" />
+                <button type="submit" className={styles.submit} disabled={status === "sending"}>
+                  {status === "sending" ? "שולח…" : "חזרו אלי"}
+                </button>
+                {error && (
+                  <p className={styles.error} role="alert">
+                    {error}
+                  </p>
+                )}
+              </form>
+            )}
+          </div>
+        </div>
       )}
     </>
   );

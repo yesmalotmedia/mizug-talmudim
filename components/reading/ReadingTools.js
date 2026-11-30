@@ -2,17 +2,23 @@
 // כלי קריאה בראש דף שיעור או מאמר (כמו באתר הזוהר): גודל טקסט הלימוד (נשמר בדפדפן), ושיתוף.
 // הגודל משנה את המשתנה --reading-scale, וגוף הטקסט מחושב לפיו (MemuzagArticle/LessonPage.module.css).
 import { useEffect, useState } from "react";
-import { READING_SCALES, loadReadingScale, saveReadingScale } from "@/lib/learning";
+import { READING_SCALES, loadReadingScale, saveReadingScale, isSaved, toggleSaved } from "@/lib/learning";
 import styles from "./ReadingTools.module.css";
 
-export default function ReadingTools({ title }) {
+// item: { type, id, title, subtitle, href } — לכפתור "שמירה" (נשמר בדפדפן, מופיע ב"הפינה שלי")
+export default function ReadingTools({ title, item }) {
   const [scale, setScale] = useState(1);
+  const [saved, setSaved] = useState(false);
   const [copied, setCopied] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     setScale(loadReadingScale()); // eslint-disable-line react-hooks/set-state-in-effect
   }, []);
+
+  useEffect(() => {
+    if (item) setSaved(isSaved(item)); // eslint-disable-line react-hooks/set-state-in-effect
+  }, [item?.type, item?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const index = READING_SCALES.indexOf(scale);
   const change = (step) => {
@@ -63,6 +69,20 @@ export default function ReadingTools({ title }) {
         </button>
       </div>
 
+      <div className={styles.actions}>
+        {item && (
+          <button
+            type="button"
+            className={`${styles.share} ${saved ? styles.saved : ""}`}
+            onClick={() => setSaved(toggleSaved(item))}
+            aria-pressed={saved}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+            </svg>
+            {saved ? "נשמר" : "שמירה"}
+          </button>
+        )}
       <div className={styles.shareWrap}>
         <button type="button" className={styles.share} onClick={share} aria-expanded={menuOpen}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -83,6 +103,7 @@ export default function ReadingTools({ title }) {
             </button>
           </div>
         )}
+      </div>
       </div>
     </div>
   );

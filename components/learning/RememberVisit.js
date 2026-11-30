@@ -2,7 +2,7 @@
 // נשמר בדפדפן: הדף האחרון שהלומד פתח, וכמה ממנו קרא (לכרטיס "המשך מאיפה שעצרת").
 // כשנכנסים מהכרטיס (#continue), הדף נגלל חזרה למקום שבו הלומד עצר.
 import { useEffect } from "react";
-import { saveLastVisit, saveProgress, loadLastVisit } from "@/lib/learning";
+import { saveLastVisit, saveProgress, loadLastVisit, recordHistory } from "@/lib/learning";
 
 export default function RememberVisit({ type, id, title, subtitle, href }) {
   useEffect(() => {
@@ -10,7 +10,9 @@ export default function RememberVisit({ type, id, title, subtitle, href }) {
     const resume =
       window.location.hash === "#continue" && previous && String(previous.id) === String(id) ? previous.progress : 0;
 
-    saveLastVisit({ type, id, title, subtitle, href, progress: resume || 0 });
+    const item = { type, id, title, subtitle, href };
+    saveLastVisit({ ...item, progress: resume || 0 });
+    recordHistory(item, resume || 0);
 
     // חזרה למקום (אחרי ש-ScrollToTop גלל לראש הדף והתמונות תפסו מקום)
     let timer;
@@ -28,7 +30,10 @@ export default function RememberVisit({ type, id, title, subtitle, href }) {
       if (now - last < 800) return;
       last = now;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (max > 0) saveProgress(type, id, Math.min(1, Math.round((window.scrollY / max) * 100) / 100));
+      if (max <= 0) return;
+      const progress = Math.min(1, Math.round((window.scrollY / max) * 100) / 100);
+      saveProgress(type, id, progress);
+      recordHistory(item, progress);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {

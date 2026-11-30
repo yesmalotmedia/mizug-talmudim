@@ -17,7 +17,6 @@ const LessonsCollection = ({ lessonsType, setlessonsType }) => {
     responsive,
     setlessonsFilter,
   } = useContext(AppContext);
-  const [displayedLessons, setDisplayedLessons] = useState([]);
   const [visiblePostCount, setVisiblePostCount] = useState(10);
 
   const loadMorePosts = (increment) => {
@@ -71,11 +70,8 @@ const LessonsCollection = ({ lessonsType, setlessonsType }) => {
   // חישוב הלקחים הממוינים בעזרת ה-hook
   const filteredLessons = usefilterLessons(videos, lessonsFilter);
 
-  useEffect(() => {
-    if (filteredLessons) {
-      setDisplayedLessons(filteredLessons.slice(0, visiblePostCount));
-    }
-  }, [filteredLessons, visiblePostCount]);
+  // מחושב ישירות (לא ב-useEffect), כדי שהרשימה תיבנה כבר בשרת ותופיע מיד
+  const displayedLessons = (filteredLessons || []).slice(0, visiblePostCount);
 
   const lessonsBoxesElements = displayedLessons?.map((video) => (
     <LessonPreviewBox key={video.id} video={video} />

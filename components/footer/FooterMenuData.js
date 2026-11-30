@@ -32,6 +32,10 @@ const FooterMenuData = [
     url: "/",
   },
   {
+    title: "הפינה שלי",
+    url: "/MyCorner",
+  },
+  {
     title: "הצהרת נגישות",
     url: "/accessibility",
   },

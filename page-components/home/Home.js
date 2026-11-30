@@ -9,12 +9,14 @@ import HeroHomePage from "../../components/heroHomepage/HeroHomePage";
 import GallerySection from "../../components/gallerySection/GallerySection";
 import DedicationSection from "../../components/dedicationSection/DedicationSection";
 
-const Home = () => {
+const Home = ({ today }) => {
   return (
     <div>
       <Spacer height={60} />
       <HeroHomePage />
       <LastLessons />
+      {/* "היום בבית המדרש" נבנה בשרת (app/page.js) ומגיע לכאן מוכן */}
+      <div style={{ margin: "34px 0 0" }}>{today}</div>
       <div style={{ position: "relative", zIndex: 2, margin: "28px 0 8px" }}>
         <ContinueCard />
       </div>

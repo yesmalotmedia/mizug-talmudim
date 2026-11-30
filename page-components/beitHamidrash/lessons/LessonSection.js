@@ -4,12 +4,12 @@
 import React, { useContext } from "react";
 import Link from "next/link";
 import { AppContext } from "@/app/providers";
-import AudioPlayer from "../../../components/AudioPlayer/AudioPlayer";
-import playerVars from "../../../components/AudioPlayer/PlayerVars";
 import YouTubeVideo2 from "../../../components/elements/youTubeVideo2";
 import LoaderAnimation from "../../../components/elements/LoaderAnimation";
 import ReadingTools from "@/components/reading/ReadingTools";
 import RememberVisit from "@/components/learning/RememberVisit";
+import SefariaLinker from "@/components/reading/SefariaLinker";
+import ListenButton from "@/components/player/ListenButton";
 import Form from "../../contact/Form";
 import styles from "./LessonPage.module.css";
 
@@ -38,6 +38,14 @@ export default function LessonSection({ videoId, lesson }) {
   const hasRabbi = video.rabbiName && !video.rabbiName.includes("חסר");
   const ytId = videoIdOf(video.url);
   const categories = [mainCategory, subCategory].filter((c) => c && c !== "קטגוריה");
+  // השיעור בצורה שהנגן הקבוע צריך (components/player/PlayerProvider)
+  const playerLesson = {
+    id: video.id,
+    title: video.title,
+    rabbiName: hasRabbi ? video.rabbiName : "",
+    url: video.url,
+    thumbnail: ytId ? `https://i.ytimg.com/vi/${ytId}/mqdefault.jpg` : null,
+  };
 
   return (
     <article className={styles.page}>
@@ -62,7 +70,16 @@ export default function LessonSection({ videoId, lesson }) {
           )}
         </div>
 
-        <ReadingTools title={video.title} />
+        <ReadingTools
+          title={video.title}
+          item={{
+            type: "lesson",
+            id: video.id,
+            title: video.title,
+            subtitle: [hasRabbi && video.rabbiName, video.heDate].filter(Boolean).join(" · "),
+            href: `/BeitHamidrash/${video.id}`,
+          }}
+        />
       </header>
 
       <RememberVisit
@@ -81,27 +98,24 @@ export default function LessonSection({ videoId, lesson }) {
         </div>
       )}
 
-      {isAudio && !isVideo && ytId && (
-        <div className={styles.audio}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className={styles.audioThumb} src={`https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`} alt="" loading="lazy" />
+      {/* האזנה בנגן הקבוע שבתחתית המסך: ממשיך לנגן במעבר בין דפים ובמסך נעול */}
+      {(isAudio || isVideo) && ytId && (
+        <div className={isVideo ? styles.listenRow : styles.audio}>
+          {!isVideo && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className={styles.audioThumb} src={`https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`} alt="" loading="lazy" />
+          )}
           <div className={styles.audioMain}>
-            <p className={styles.audioTitle}>האזנה לשיעור</p>
-            <AudioPlayer key={video.url} audioUrl={video.url} shouldPlay={false} playerVars={playerVars} />
+            <ListenButton lesson={playerLesson} label={isVideo ? "האזנה בלבד (בלי וידאו)" : "האזנה לשיעור"} />
+            <p className={styles.listenHint}>ממשיך לנגן גם כשעוברים לדף אחר</p>
           </div>
         </div>
-      )}
-
-      {isAudio && isVideo && ytId && (
-        <details className={styles.listenOnly}>
-          <summary>להאזנה בלבד (בלי וידאו)</summary>
-          <AudioPlayer key={video.url} audioUrl={video.url} shouldPlay={false} playerVars={playerVars} />
-        </details>
       )}
 
       {isText && video.article && (
         <div className={styles.body} dangerouslySetInnerHTML={{ __html: video.article }} />
       )}
+      {isText && video.article && <SefariaLinker lessonId={video.id} />}
 
       <div className={styles.form}>
         <Form title={"מעוניינים להגיב על השיעור? שלחו לנו הודעה"} lesson_name={video.title} />

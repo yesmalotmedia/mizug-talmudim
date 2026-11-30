@@ -1,8 +1,8 @@
-/* פינה ימנית תחתונה: בפינה השמאלית יש את כפתור ההקדשה העגול (components/elements/Modal.js) */
+/* פינה ימנית תחתונה: בפינה השמאלית יש את כפתור "הקדשת שיעור" (components/elements/Modal.js). עולה מעל הנגן כשהוא פתוח. */
 .trigger {
   position: fixed;
   right: 16px;
-  bottom: 16px;
+  bottom: calc(16px + var(--player-h, 0px));
   z-index: 9000;
   width: 52px;
   height: 52px;
@@ -23,7 +23,7 @@
 .panel {
   position: fixed;
   right: 16px;
-  bottom: 80px;
+  bottom: calc(80px + var(--player-h, 0px));
   z-index: 9001;
   width: min(340px, calc(100vw - 32px));
   max-height: min(75vh, 640px);

@@ -6,6 +6,8 @@ import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
 import Modal from "@/components/elements/Modal";
 import ScrollToTop from "@/components/ScrollToTop";
+import PlayerProvider from "@/components/player/PlayerProvider";
+import MiniPlayer from "@/components/player/MiniPlayer";
 import AccessibilityMenu from "@/components/accessibility/AccessibilityMenu";
 import FeedbackWidget from "@/components/feedback/FeedbackWidget";
 import { BOOT_SCRIPT } from "@/components/accessibility/a11ySettings";
@@ -60,13 +62,17 @@ export default async function RootLayout({ children }) {
           דילוג לתוכן הראשי
         </a>
         <Providers initialWidth={initialWidth}>
-          <ScrollToTop />
-          <Header />
-          <main id="main-content" tabIndex={-1}>
-            {children}
-          </main>
-          <Modal />
-          <Footer />
+          {/* הנגן הקבוע חי כאן, ולכן ממשיך לנגן במעבר בין דפים */}
+          <PlayerProvider>
+            <ScrollToTop />
+            <Header />
+            <main id="main-content" tabIndex={-1}>
+              {children}
+            </main>
+            <Modal />
+            <Footer />
+            <MiniPlayer />
+          </PlayerProvider>
         </Providers>
         <AccessibilityMenu />
         <FeedbackWidget />

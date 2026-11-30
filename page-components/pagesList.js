@@ -27,6 +27,10 @@ const pagesList = [
     name: "הוצאה לאור",
     path: "/Publishing",
   },
+  {
+    name: "הפינה שלי",
+    path: "/MyCorner",
+  },
 ];
 
 

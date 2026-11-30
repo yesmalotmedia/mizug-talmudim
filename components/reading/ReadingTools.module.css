@@ -92,3 +92,16 @@
 .menu button:hover {
   background: #f0f6fc;
 }
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.saved {
+  background: #0053a0;
+  border-color: #0053a0;
+  color: #fff;
+}
+.saved:hover {
+  background: #0a63b5;
+}

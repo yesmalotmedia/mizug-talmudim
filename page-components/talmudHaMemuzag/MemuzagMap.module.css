@@ -1,0 +1,238 @@
+.wrap {
+  --blue: #0053a0;
+  --azure: #26abdf;
+  --orange: #e07f0a;
+  --ink: #1d2a3a;
+  --muted: #6b7684;
+  --line: #e3e9f0;
+  --serif: "Frank Ruhl Libre", "David", serif;
+
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 20px 70px;
+  color: var(--ink);
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 26px;
+}
+.h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem);
+  color: var(--blue);
+}
+.lead {
+  margin: 8px auto 0;
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #cfe0ef;
+  background: #fff;
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+.tab:hover {
+  background: #f0f7fd;
+  border-color: var(--azure);
+}
+.tabTalmud {
+  font-weight: 400;
+  color: var(--muted);
+}
+.tabCount {
+  min-width: 26px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #e7f3fc;
+  font-size: 0.8rem;
+  text-align: center;
+}
+.legend {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.amudSample {
+  composes: amudBase;
+  margin-right: 10px;
+}
+.amudEmptySample {
+  composes: amudBase;
+  margin-right: 10px;
+}
+/* גובר על הרקע של amudBase (שמוגדר בהמשך הקובץ) */
+.legend .amudEmptySample {
+  background: #edf1f5;
+  color: #b4bdc8;
+}
+
+/* ---------- מסכת ---------- */
+.masechet {
+  margin-top: 30px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 16px 40px -30px rgba(0, 40, 90, 0.6);
+  scroll-margin-top: 120px;
+}
+.masechetHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.h2 {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.talmudTag {
+  font-family: "Rubik", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fbf0e0;
+  color: #9a5a05;
+}
+.masechetCount {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.perek {
+  padding: 16px 0 6px;
+}
+.perek + .perek {
+  border-top: 1px dashed var(--line);
+}
+.perekHead {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.perekName {
+  font-weight: 700;
+  color: var(--orange);
+  font-size: 1.05rem;
+}
+.perekRange {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* רשת הדפים */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+  gap: 8px;
+}
+.daf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 6px 9px;
+  border-radius: 14px;
+  background: #f7fafd;
+  border: 1px solid #e6eef6;
+}
+.dafName {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--ink);
+}
+.amudim {
+  display: flex;
+  gap: 6px;
+}
+.amudBase {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  background: var(--blue);
+  color: #fff;
+}
+.amud {
+  composes: amudBase;
+  transition: transform 0.15s, background 0.15s;
+}
+.amud:hover,
+.amud:focus-visible {
+  background: var(--azure);
+  transform: translateY(-1px);
+}
+.amudEmpty {
+  composes: amudBase;
+  background: #edf1f5;
+  color: #b4bdc8;
+}
+.multi {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 8px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 0.65rem;
+  line-height: 16px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .wrap {
+    padding: 20px 12px 50px;
+  }
+  .masechet {
+    padding: 16px 12px;
+    border-radius: 18px;
+  }
+  .h2 {
+    font-size: 1.5rem;
+  }
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+    gap: 6px;
+  }
+}

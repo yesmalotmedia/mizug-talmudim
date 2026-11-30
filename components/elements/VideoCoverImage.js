@@ -4,8 +4,10 @@ import { AppContext } from "@/app/providers";
 import bgColors from "../../styles/bg-colors";
 import { Link } from "@/lib/router";
 
-function VideoCoverImage({ url, videoId, title, rabbiName }) {
-  console.log(title);
+// linked={false}: כשהכרטיס כולו כבר קישור (LessonPreviewBox). קישור בתוך קישור הוא HTML לא תקין,
+// והדפדפן מתקן אותו אחרת ממה שריאקט מצפה (שגיאת hydration 418).
+function VideoCoverImage({ url, videoId, title, rabbiName, linked = true }) {
+  const Wrapper = linked ? Link : "div";
 
   // State
   const [isHovered, setIsHovered] = useState(false);
@@ -80,7 +82,7 @@ function VideoCoverImage({ url, videoId, title, rabbiName }) {
 
   return (
     <div style={styles.container}>
-      <Link style={styles.btn} to={`/BeitHamidrash/${videoId}`}>
+      <Wrapper {...(linked ? { style: styles.btn, to: `/BeitHamidrash/${videoId}` } : { style: { display: "block" } })}>
         <div
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
@@ -99,7 +101,7 @@ function VideoCoverImage({ url, videoId, title, rabbiName }) {
 
           <div style={styles.title}>{title}</div>
         </div>
-      </Link>
+      </Wrapper>
     </div>
   );
 }

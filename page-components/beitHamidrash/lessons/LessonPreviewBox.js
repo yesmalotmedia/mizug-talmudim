@@ -107,6 +107,7 @@ export default function LessonPreviewBox({ video }) {
           videoId={video.id}
           title={video.title}
           rabbiName={video.rabbiName}
+          linked={false}
         />
         <div style={styles.description}>
           <div style={{ width: "60%" }}>

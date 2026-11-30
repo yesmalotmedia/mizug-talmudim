@@ -1,0 +1,109 @@
+.wrap {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+  position: relative;
+  z-index: 2;
+}
+.card {
+  padding: 22px 24px;
+  border-radius: 22px;
+  background: #fff;
+  border: 1px solid #dbe7f2;
+  box-shadow: 0 18px 44px -30px rgba(0, 40, 90, 0.6);
+}
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.title {
+  font-family: "Frank Ruhl Libre", serif;
+  font-size: 1.6rem;
+  color: #0053a0;
+}
+.date {
+  font-weight: 500;
+  color: #6b7684;
+}
+.items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: #1d2a3a;
+  border: 1px solid transparent;
+  transition: transform 0.2s, border-color 0.2s;
+}
+a.item:hover,
+a.item:focus-visible {
+  transform: translateY(-2px);
+  border-color: currentColor;
+}
+.yerushalmi {
+  background: #fdf6ec;
+}
+.bavli {
+  background: #f2f7fc;
+}
+.week {
+  background: #eef8f6;
+}
+.kicker {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #6b7684;
+}
+.yerushalmi .kicker {
+  color: #b06607;
+}
+.bavli .kicker {
+  color: #0053a0;
+}
+.week .kicker {
+  color: #13897a;
+}
+.value {
+  font-family: "Frank Ruhl Libre", serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.action {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0053a0;
+  text-decoration: none;
+}
+.yerushalmi .action {
+  color: #b06607;
+}
+.holiday {
+  margin-top: 6px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #13897a;
+}
+
+@media (max-width: 760px) {
+  .card {
+    padding: 18px 16px;
+  }
+  .items {
+    grid-template-columns: 1fr;
+  }
+  .title {
+    font-size: 1.35rem;
+  }
+}

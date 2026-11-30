@@ -4,7 +4,7 @@
 //    גוגל מתבקש לא לאנדקס אותו. אחרי מעבר הדומיין זה נפתח לבד.
 import { NextResponse } from "next/server";
 
-const SECTIONS = ["BeitHamidrash", "TalmudHaMemuzag", "Contact", "WhatsNew", "About", "Terumot", "Publishing"];
+const SECTIONS = ["BeitHamidrash", "TalmudHaMemuzag", "Contact", "WhatsNew", "About", "Terumot", "Publishing", "MyCorner"];
 const BY_LOWER = Object.fromEntries(SECTIONS.map((s) => [s.toLowerCase(), s]));
 
 const CANONICAL_HOST = new URL(process.env.CANONICAL_URL || "https://www.mizug-hatalmudim.co.il").hostname.replace(

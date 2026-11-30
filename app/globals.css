@@ -64,6 +64,9 @@ blockquote {
   --c-dark-blue: #0053a0;
   --c-azure: #26abdf;
   --c-grey: #5f6b7a;
+  --c-yellow: #ffcf4a;
+  /* גובה הנגן הקבוע בתחתית המסך (components/player/MiniPlayer), 0 כשהוא סגור */
+  --player-h: 0px;
   --bg-white: #ffffff;
   --bg-light-azure: #e7f9ff;
   --bg-dark-blue: #0053a0;
@@ -129,4 +132,9 @@ blockquote {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* כשהנגן הקבוע פתוח, הוא לא מסתיר את תחתית הדף */
+body {
+  padding-bottom: var(--player-h, 0px);
 }
