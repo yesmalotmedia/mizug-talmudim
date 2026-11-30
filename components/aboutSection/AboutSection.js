@@ -9,9 +9,9 @@ const AboutSection = () => {
     useContext(AppContext);
 
   const bgImg = responsive(
-    "bg-img-homepage-1.png",
-    "mobile-bg-img-homepage-1.png",
-    "mobile-bg-img-homepage-1.png"
+    "/bg-img-homepage-1.png",
+    "/mobile-bg-img-homepage-1.png",
+    "/mobile-bg-img-homepage-1.png"
   );
 
   const styles = {
@@ -92,7 +92,7 @@ const AboutSection = () => {
   );
 
   const bookImg = (
-    <img src={"book-img.png"} style={styles.bookIcon} alt="book-img" />
+    <img src={"/book-img.png"} style={styles.bookIcon} alt="book-img" />
   );
 
   return (

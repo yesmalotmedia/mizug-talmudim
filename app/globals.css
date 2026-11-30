@@ -57,3 +57,76 @@ blockquote {
 .skip-link:focus {
   right: 8px;
 }
+
+/* ---------- נגישות (components/accessibility, כמו באתר ישיבת מעלות) ---------- */
+:root {
+  /* הצבעים שתפריט הנגישות משתמש בהם (styles/colors.js) */
+  --c-dark-blue: #0053a0;
+  --c-azure: #26abdf;
+  --c-grey: #5f6b7a;
+  --bg-white: #ffffff;
+  --bg-light-azure: #e7f9ff;
+  --bg-dark-blue: #0053a0;
+  --text: #1a1a1a;
+  --focus: #ffb600;
+  --a11y-zoom: 1;
+  /* גודל הטקסט בדפי קריאה (components/reading/ReadingTools) */
+  --reading-scale: 1;
+}
+
+/* הרכיב שבפוקוס מסומן במסגרת בולטת (במקלדת בלבד) */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ניגודיות הפוכה וגווני אפור, אפשר לשלב */
+:root[data-invert="true"] {
+  --f-invert: invert(1) hue-rotate(180deg);
+}
+:root[data-invert="true"] :is(img, video, iframe, picture) {
+  filter: invert(1) hue-rotate(180deg);
+}
+:root[data-grayscale="true"] {
+  --f-gray: grayscale(1);
+}
+:root:is([data-invert="true"], [data-grayscale="true"]) {
+  filter: var(--f-invert, ) var(--f-gray, );
+}
+
+/* הדגשת קישורים */
+:root[data-links="true"] :is(a, [role="link"]) {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  outline: 2px dashed var(--c-azure);
+  outline-offset: 2px;
+}
+
+/* גופן קריא */
+:root[data-font="readable"] * {
+  font-family: Arial, Helvetica, sans-serif !important;
+  letter-spacing: 0.01em;
+}
+
+/* גודל טקסט בכל האתר */
+:root {
+  zoom: var(--a11y-zoom);
+}
+
+/* עצירת אנימציות (וגם אוטומטית למי שביקש זאת במערכת ההפעלה) */
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] *::before,
+:root[data-motion="reduce"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -113,7 +113,7 @@ export default function PostsPreviewBox({
       <div style={styles.textSection}>
         <h2 style={styles.textTitle}> {title} </h2>
         <div style={styles.tarikContainer}>
-          <img style={styles.tarikImg} src="tarik.png" alt="date icon" />
+          <img style={styles.tarikImg} src="/tarik.png" alt="date icon" />
           <p style={styles.tarik}>
             <span>{date}</span>
           </p>
@@ -126,7 +126,7 @@ export default function PostsPreviewBox({
           <span>להמשך קריאה</span>
           <img
             style={styles.btnImg}
-            src="arrowLeft-orange.png"
+            src="/arrowLeft-orange.png"
             alt="arrow icon"
           />
         </Link>

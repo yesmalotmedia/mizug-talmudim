@@ -2,7 +2,7 @@ const aboutData = [
   {
     dataId: "aboutUs",
     firstTitle: " מי אנחנו ",
-    thumbnail: "/hero2.png",
+    thumbnail: "/hero2.webp",
     firstParagraph: [
       `בבית המדרש "צדקו יחדיו" אנו עוסקים בסלילת דרך שבה מתאחדים התלמודים, הבבלי והירושלמי.
 

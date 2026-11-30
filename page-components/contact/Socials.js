@@ -45,7 +45,7 @@ export default function Socials() {
         <p style={styles.label}>052-6146659</p>
       </div>
       {/* <div style={styles.wrapper}>
-        <img style={styles.img} src="footerImages/facebook.png"></img>
+        <img style={styles.img} src="footerImages/facebook.webp"></img>
         <p style={styles.label}> </p>
       </div>
       <div style={styles.wrapper}>

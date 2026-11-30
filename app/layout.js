@@ -6,6 +6,10 @@ import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
 import Modal from "@/components/elements/Modal";
 import ScrollToTop from "@/components/ScrollToTop";
+import AccessibilityMenu from "@/components/accessibility/AccessibilityMenu";
+import FeedbackWidget from "@/components/feedback/FeedbackWidget";
+import { BOOT_SCRIPT } from "@/components/accessibility/a11ySettings";
+import { READING_BOOT } from "@/lib/learning";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, OG_IMAGES } from "@/lib/site";
 
 export const viewport = { themeColor: "#0053a0" };
@@ -40,8 +44,10 @@ export default async function RootLayout({ children }) {
   const initialWidth = DEVICE_WIDTH[device.type] || 1280;
 
   return (
-    <html lang="he" dir="rtl">
+    // suppressHydrationWarning: הגדרות הנגישות נכתבות על <html> לפני שריאקט עולה
+    <html lang="he" dir="rtl" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT + READING_BOOT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -62,6 +68,8 @@ export default async function RootLayout({ children }) {
           <Modal />
           <Footer />
         </Providers>
+        <AccessibilityMenu />
+        <FeedbackWidget />
       </body>
     </html>
   );

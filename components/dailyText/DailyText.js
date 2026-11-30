@@ -65,7 +65,7 @@ const DailyText = () => {
           100% { opacity: 0; }
         }
       `}</style>
-      <img style={styles.bgImg} src="bg-book.png" alt="bg-book" />
+      <img style={styles.bgImg} src="/bg-book.webp" alt="bg-book" />
       <div style={styles.textContainer}>
         <div style={styles.text}>{dailyTextsData[currentText].text}</div>
         <div style={styles.textSource}>

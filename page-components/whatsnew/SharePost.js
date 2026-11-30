@@ -16,7 +16,7 @@ export default function SharePost() {
   };
   return (
     <div style={styles.container}>
-      <img style={styles.img} src="/envelope.png" alt="Share via Email" />
+      <img style={styles.img} src="/envelope.webp" alt="Share via Email" />
       <img
         style={styles.img}
         src="/footerImages/whatsapp.png"

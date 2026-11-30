@@ -6,17 +6,17 @@ const terumotData = [
     btnTitle: "ניתן לתרום בכל דרך שתבחרו:",
     options: [
       {
-        image: "/candle.png",
+        image: "/candle.webp",
         text: "רוצים שנחזור אליכם? שלחו לנו הודעה",
         link: "https://wa.me/972526146659?text=שלום וברכה! אני רוצה להיות שותף, אשמח שתחזרו אלי", // WhatsApp link with phone number
       },
       {
-        image: "/book.png",
+        image: "/book.webp",
         text: "לתרומה מאובטחת באשראי",
         link: "https://www.trumot.net/Form/1564?media=wa", // Link for secure donation
       },
       {
-        image: "/sky.png",
+        image: "/sky.webp",
         text: "לתרומה טלפונית",
         link: "tel:+972526146659", // Telephone link for direct calling
       },

@@ -1,0 +1,94 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+.group {
+  display: inline-flex;
+  border: 1px solid #d7e1ec;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #fff;
+}
+.btn {
+  min-width: 44px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: #0053a0;
+  font-family: "Frank Ruhl Libre", serif;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.btn + .btn {
+  border-right: 1px solid #d7e1ec;
+}
+.big {
+  font-size: 1.25rem;
+}
+.btn:disabled {
+  color: #b7c2cf;
+  cursor: default;
+}
+.btn:not(:disabled):hover {
+  background: #f0f6fc;
+}
+.minus {
+  font-family: "Rubik", sans-serif;
+  font-size: 0.8em;
+}
+.shareWrap {
+  position: relative;
+}
+.share {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid #d7e1ec;
+  background: #fff;
+  color: #0053a0;
+  font-weight: 500;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.share:hover {
+  background: #f0f6fc;
+}
+.menu {
+  position: absolute;
+  top: 42px;
+  left: 0;
+  z-index: 20;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #d7e1ec;
+  box-shadow: 0 12px 30px -12px rgba(0, 40, 90, 0.35);
+}
+.menu a,
+.menu button {
+  display: block;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  text-align: right;
+  font-size: 0.92rem;
+  color: #1d2a3a;
+  text-decoration: none;
+  cursor: pointer;
+}
+.menu a:hover,
+.menu button:hover {
+  background: #f0f6fc;
+}

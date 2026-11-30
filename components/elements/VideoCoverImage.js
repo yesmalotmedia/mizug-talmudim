@@ -31,10 +31,10 @@ function VideoCoverImage({ url, videoId, title, rabbiName }) {
 
   switch (rabbiName) {
     case "הרב ישי ויצמן":
-      thumbnailUrl = "/harav-ishay-lesson.png";
+      thumbnailUrl = "/harav-ishay-lesson.webp";
       break;
     case "הרב יהושע ויצמן":
-      thumbnailUrl = "/harav-yehoshua-vaitsman-lesson.png";
+      thumbnailUrl = "/harav-yehoshua-vaitsman-lesson.webp";
       break;
 
     default:

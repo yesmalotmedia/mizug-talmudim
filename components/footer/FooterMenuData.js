@@ -13,7 +13,7 @@ const FooterMenuData = [
   },
   {
     title: "מה חדש?",
-    url: "WhatsNew",
+    url: "/WhatsNew",
   },
   {
     title: "אודות",
@@ -30,6 +30,10 @@ const FooterMenuData = [
   {
     title: "עמוד הבית",
     url: "/",
+  },
+  {
+    title: "הצהרת נגישות",
+    url: "/accessibility",
   },
 ];
 

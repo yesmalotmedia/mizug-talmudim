@@ -35,15 +35,20 @@ const AudioPlayer = ({ audioUrl, shouldPlay, playerVars = {} }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [volume, setVolume] = useState(50);
   const [isMuted, setIsMuted] = useState(false);
+  // נגן יוטיוב נטען רק בלחיצה הראשונה על "נגן" (כ-1MB של קוד יוטיוב שלא צריך לכל מי שרק קורא)
+  const [activated, setActivated] = useState(!!shouldPlay);
+  const playOnReadyRef = useRef(!!shouldPlay);
 
   useEffect(() => {
+    if (!activated) return;
     const videoId = getVideoIdFromUrl(audioUrl); // Extract the video ID
 
     const onPlayerReady = () => {
       setIsPlayerReady(true);
       setDuration(playerRef.current.getDuration());
-      if (shouldPlay) {
-        handlePlayPause();
+      if (playOnReadyRef.current) {
+        playOnReadyRef.current = false;
+        playerRef.current.playVideo();
       }
     };
 
@@ -100,7 +105,7 @@ const AudioPlayer = ({ audioUrl, shouldPlay, playerVars = {} }) => {
         playerRef.current.destroy();
       }
     };
-  }, [audioUrl]);
+  }, [audioUrl, activated]);
 
   useEffect(() => {
     let interval;
@@ -117,6 +122,12 @@ const AudioPlayer = ({ audioUrl, shouldPlay, playerVars = {} }) => {
   }, [isPlaying, duration]);
 
   const handlePlayPause = () => {
+    if (!activated) {
+      playOnReadyRef.current = true;
+      setIsLoading(true);
+      setActivated(true);
+      return;
+    }
     if (isPlayerReady && playerRef.current) {
       if (!isPlaying) {
         setIsLoading(true);

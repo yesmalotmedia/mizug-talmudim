@@ -121,13 +121,13 @@ export default function LessonPreviewBox({ video }) {
         <div style={styles.bottomSection}>
           <div style={styles.btnContainer}>
             {video.contentType.includes("video") && (
-              <img style={styles.icon} src="watch.png" alt="watch"></img>
+              <img style={styles.icon} src="/watch.png" alt="watch"></img>
             )}
             {video.contentType.includes("audio") && (
-              <img style={styles.icon} src="listen.png" alt="listen"></img>
+              <img style={styles.icon} src="/listen.png" alt="listen"></img>
             )}
             {video.contentType.includes("text") && (
-              <img style={styles.icon} src="read.png" alt="read"></img>
+              <img style={styles.icon} src="/read.png" alt="read"></img>
             )}
           </div>
         </div>

@@ -58,7 +58,7 @@ const DedicationSection = () => {
     <div style={styles.container}>
       <img
         style={styles.bgImg}
-        src="bgDedicationSection.png"
+        src="/bgDedicationSection.png"
         alt="bgDedicationSection"
       />
       <div style={styles.text}>{`הלימוד מוקדש ${text}`}</div>

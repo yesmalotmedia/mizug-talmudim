@@ -1,0 +1,199 @@
+/* לשונית "משוב" בצד ימין של המסך, וחלון קטן לדיווח על תקלה או הצעה (תקופת ההרצה עם הבוגרים) */
+.tab {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 8900; /* מעל הנגן הקבוע (8500), מתחת לתפריט הנגישות (9000) */
+  writing-mode: vertical-rl;
+  padding: 14px 8px;
+  border: none;
+  border-radius: 12px 0 0 12px;
+  background: #ffb800; /* הצהוב של כפתור התרומה */
+  color: #1f1f75; /* קבוע, גם במצב לילה, כדי שיהיה קריא על הצהוב */
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+.tab:hover,
+.tab:focus-visible {
+  padding-inline-start: 12px;
+}
+/* בנייד: לשונית צרה ונמוכה יותר, כדי שלא תסתיר כותרות וכפתורים בקצה המסך */
+@media (max-width: 700px) {
+  .tab {
+    top: auto;
+    bottom: 22%;
+    transform: none;
+    padding: 10px 4px;
+    font-size: 0.78rem;
+    border-radius: 10px 0 0 10px;
+  }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9100;
+  background: rgba(10, 10, 40, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.panel {
+  width: min(460px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: var(--bg-white);
+  color: var(--c-dark-blue);
+  border-radius: 20px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+  padding: 22px;
+  text-align: right;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.title {
+  font-size: 1.25rem;
+  margin: 0;
+}
+.close {
+  background: none;
+  border: none;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--c-dark-blue);
+  cursor: pointer;
+}
+.intro {
+  font-size: 0.92rem;
+  color: var(--c-grey);
+  margin: 0 0 14px;
+  line-height: 1.6;
+}
+
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+  border: none;
+}
+.types legend {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.type {
+  position: relative;
+}
+.type input {
+  position: absolute;
+  opacity: 0;
+}
+.type span {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--c-dark-blue);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.type input:checked + span {
+  background: var(--bg-dark-blue);
+  color: #ffffff;
+}
+.type input:focus-visible + span {
+  outline: 3px solid var(--c-azure);
+  outline-offset: 2px;
+}
+
+.label {
+  display: block;
+  font-weight: 600;
+  margin: 10px 0 6px;
+}
+.optional {
+  font-weight: 400;
+  color: var(--c-grey);
+  font-size: 0.85rem;
+}
+.input,
+.textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1.5px solid rgba(31, 31, 117, 0.3);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+  color: inherit;
+  background: var(--bg-white);
+}
+.textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 480px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.page {
+  font-size: 0.82rem;
+  color: var(--c-grey);
+  margin-top: 10px;
+  word-break: break-all;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.submit {
+  padding: 11px 26px;
+  border-radius: 999px;
+  border: none;
+  background: var(--bg-dark-blue);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.error {
+  color: #b00020;
+  font-size: 0.92rem;
+}
+.thanks {
+  text-align: center;
+  padding: 20px 0 8px;
+  line-height: 1.8;
+}

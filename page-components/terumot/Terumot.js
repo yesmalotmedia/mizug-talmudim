@@ -78,7 +78,7 @@ export default function Terumot() {
     <>
       <HeroSection
         title={"מוזמנים להיות חלק"}
-        backgroundImage={"/heroTrumot.png"}
+        backgroundImage={"/heroTrumot.webp"}
         subTitle={" ולהקדיש שיעור לזכות וברכה "}
         isSubscribe={false}
         titleColor={colors.white}

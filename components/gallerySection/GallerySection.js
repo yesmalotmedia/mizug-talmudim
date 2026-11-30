@@ -55,7 +55,7 @@ const GallerySection = () => {
           },
         },
         {
-          src: "/gallery3.png",
+          src: "/gallery3.webp",
 
           style: {
             ...imageCommonStyle,
@@ -77,7 +77,7 @@ const GallerySection = () => {
           },
         },
         {
-          src: "/gallery4.jpeg",
+          src: "/gallery4.webp",
           style: {
             ...imageCommonStyle,
             width: "60%",
@@ -100,7 +100,7 @@ const GallerySection = () => {
           },
         },
         {
-          src: "/gallery3.png",
+          src: "/gallery3.webp",
           style: {
             ...imageCommonStyle,
             width: "22%",
@@ -120,7 +120,7 @@ const GallerySection = () => {
           },
         },
         {
-          src: "/gallery4.jpeg",
+          src: "/gallery4.webp",
           style: {
             ...imageCommonStyle,
             width: "22%",
@@ -130,7 +130,7 @@ const GallerySection = () => {
           },
         },
         {
-          src: "/gallery4.jpeg",
+          src: "/gallery4.webp",
           style: {
             ...imageCommonStyle,
             width: "50%",
@@ -143,7 +143,7 @@ const GallerySection = () => {
 
   return (
     <div style={containerStyle}>
-      <img src="orange-bg.jpg" style={bgImgStyle} alt="Background" />
+      <img src="/orange-bg.webp" style={bgImgStyle} alt="Background" />
 
       <div style={subContainerStyle}>
         {images.map((image, index) => (

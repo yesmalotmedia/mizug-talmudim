@@ -11,6 +11,7 @@ import HeroSection from "../../components/elements/HeroSection";
 import LessonsCollection from "./lessons/LessonsCollection";
 import { useParams } from "@/lib/router";
 import LoaderAnimation from "../../components/elements/LoaderAnimation";
+import ContinueCard from "@/components/learning/ContinueCard";
 
 const BeitHamidrash = ({ lesson }) => {
   const { topic } = useParams();
@@ -67,22 +68,33 @@ const BeitHamidrash = ({ lesson }) => {
     <>
       <HeroSection
         title={"בית המדרש"}
-        backgroundImage={"/hero2.png"}
+        backgroundImage={"/hero2.webp"}
         subTitle={"בחרו את הנושא שמעניין אתכם"}
         titleColor={colors.white}
-        height={responsive("60vmin", "50vmin", "75vmin")}
-        marginTop={95}
+        height={videoId ? responsive("300px", "260px", "200px") : responsive("60vmin", "50vmin", "75vmin")}
+        marginTop={videoId ? responsive(70, 60, 60) : 95}
       />
 
-      <div style={styles.selectionButtonContainer}>
-        <SeltectButtons
-          lessonsType={lessonsType}
-          setlessonsType={setlessonsType}
-          selectedTopic={selectedTopic}
-          setSelectedTopic={setSelectedTopic}
-        />
-      </div>
+      {/* בדף שיעור: בלי כפתורי הנושאים ובלי החיפוש בצד, כדי שהשיעור יתחיל במסך הראשון */}
+      {videoId ? (
+        <LessonsSection videoId={videoId} lesson={lesson} />
+      ) : (
+        <>
+          <div style={styles.selectionButtonContainer}>
+            <SeltectButtons
+              lessonsType={lessonsType}
+              setlessonsType={setlessonsType}
+              selectedTopic={selectedTopic}
+              setSelectedTopic={setSelectedTopic}
+            />
+          </div>
+          <div style={{ marginTop: 30 }}>
+            <ContinueCard type="lesson" />
+          </div>
+        </>
+      )}
 
+      {!videoId && (
       <section style={styles.mainSection}>
         {!isMobile && (
           <SideBarSearch
@@ -94,19 +106,13 @@ const BeitHamidrash = ({ lesson }) => {
             setSelectedRabbi={setSelectedRabbi}
           />
         )}
-        {!videoId ? (
-          loadingPosts ? (
-            <LoaderAnimation isLoading={loadingPosts} color={colors.orange} />
-          ) : (
-            <LessonsCollection
-              lessonsType={lessonsType}
-              setlessonsType={setlessonsType}
-            />
-          )
+        {loadingPosts ? (
+          <LoaderAnimation isLoading={loadingPosts} color={colors.orange} />
         ) : (
-          <LessonsSection videoId={videoId} lesson={lesson} />
+          <LessonsCollection lessonsType={lessonsType} setlessonsType={setlessonsType} />
         )}
       </section>
+      )}
     </>
   );
 };

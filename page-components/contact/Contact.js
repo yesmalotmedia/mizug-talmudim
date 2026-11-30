@@ -29,7 +29,7 @@ export default function Contact() {
   return (
     <>
       <HeroSection
-        backgroundImage={"contactHero.png"}
+        backgroundImage={"/contactHero.webp"}
         title={"נשמח לדבר איתכם"}
         subTitle={" השאירו פרטים ונחזור אליכם בהקדם "}
         titleColor={colors.white}

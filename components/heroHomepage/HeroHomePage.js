@@ -67,7 +67,7 @@ const HeroHomePage = () => {
 
   return (
     <div style={styles.container}>
-      <img style={styles.img} src="hero1.png" alt="Hero Image" />
+      <img style={styles.img} src="/hero1.webp" alt="Hero Image" />
       {isMobile ? mobileTitle : deskTopTitle}
     </div>
   );

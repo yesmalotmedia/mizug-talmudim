@@ -98,7 +98,7 @@
 
 /* ---------- גוף המאמר (HTML מוורדפרס, אחרי lib/memuzagHtml.js) ---------- */
 .body {
-  font-size: 1.12rem;
+  font-size: calc(1.12rem * var(--reading-scale, 1));
   line-height: 1.95;
 }
 .body p {
@@ -200,7 +200,7 @@
 .body :global(.mz-cell) {
   padding: 16px 20px;
   font-family: var(--serif);
-  font-size: 1.2rem;
+  font-size: calc(1.2rem * var(--reading-scale, 1));
   line-height: 1.85;
 }
 /* globals.css קובע Rubik לכל אלמנט; בתוך התא הכול בגופן של התא */
@@ -302,7 +302,7 @@
 }
 .navTitle {
   font-family: var(--serif);
-  font-size: 1.2rem;
+  font-size: calc(1.2rem * var(--reading-scale, 1));
   font-weight: 700;
   color: var(--blue);
 }
@@ -319,7 +319,7 @@
     padding: 24px 16px 40px;
   }
   .body {
-    font-size: 1.06rem;
+    font-size: calc(1.06rem * var(--reading-scale, 1));
     line-height: 1.85;
   }
   .body :global(.mz-row) {
@@ -334,7 +334,7 @@
   }
   .body :global(.mz-cell) {
     padding: 12px 16px 14px;
-    font-size: 1.12rem;
+    font-size: calc(1.12rem * var(--reading-scale, 1));
   }
   .body :global(.mz-cell[data-label])::before {
     content: attr(data-label);

@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import LastLessons from "../../components/lastLessons/LastLessons";
+import ContinueCard from "@/components/learning/ContinueCard";
 import AboutSection from "../../components/aboutSection/AboutSection";
 import DailyText from "../../components/dailyText/DailyText";
 import Spacer from "../../components/elements/Spacer";
@@ -14,6 +15,9 @@ const Home = () => {
       <Spacer height={60} />
       <HeroHomePage />
       <LastLessons />
+      <div style={{ position: "relative", zIndex: 2, margin: "28px 0 8px" }}>
+        <ContinueCard />
+      </div>
       <AboutSection />
       <GallerySection />
       <Spacer height={"12vw"} />

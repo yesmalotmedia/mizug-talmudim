@@ -10,7 +10,7 @@ const MenuBtn = ({ opacity }) => {
     height: 40,
     opacity,
   };
-  return <img style={style} src="/menu.png" />;
+  return <img style={style} src="/menu.webp" />;
 };
 
 export default MenuBtn;

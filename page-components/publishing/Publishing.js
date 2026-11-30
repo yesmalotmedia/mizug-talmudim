@@ -32,7 +32,7 @@ export default function Publishing() {
     <>
       <HeroSection
         title={"הוצאה לאור "}
-        backgroundImage={"/PublishingHeroImg.png"}
+        backgroundImage={"/PublishingHeroImg.webp"}
         subTitle={"כאן תמצאו את התכנים והספרים לקריאה "}
         titleColor={colors.white}
         height={responsive("60vmin", "60vmin", "85vmin")}
