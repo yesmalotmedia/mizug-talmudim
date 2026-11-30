@@ -61,15 +61,20 @@ export default function TalmudHaMemuzag({ article }) {
 
   return (
     <div>
+      {/* בדף מאמר: רצועה נמוכה, כדי שהטקסט יתחיל כבר במסך הראשון */}
       <HeroSection
         backgroundImage={"/heroTalmudMemuzag.png"}
         title={" התלמוד הממוזג "}
         subTitle={"עד שילך עמנו אור הבבלי ויתאחד עם התלמוד הירושלמי"}
         titleColor={colors.white}
-        height={responsive("78vmin", "60vmin", "85vmin")}
-        marginTop={responsive("40px", "90px", "90px")}
+        height={
+          articleId
+            ? responsive("300px", "260px", "200px")
+            : responsive("78vmin", "60vmin", "85vmin")
+        }
+        marginTop={articleId ? responsive("70px", "60px", "60px") : responsive("40px", "90px", "90px")}
       />
-      <section style={styles.mainSection}>
+      <section style={articleId ? undefined : styles.mainSection}>
         {!isMobile
           ? !articleId && (
               <MemuzagSideBarSearch

@@ -1,0 +1,367 @@
+/* דף מאמר בתלמוד הממוזג. הצבעים כמו באתר (styles/colors.js):
+   כחול כהה #0053A0, תכלת #26ABDF, כתום #F18F16 */
+.page {
+  --blue: #0053a0;
+  --azure: #26abdf;
+  --orange: #e07f0a;
+  --teal: #13897a;
+  --ink: #1d2a3a;
+  --muted: #6b7684;
+  --line: #e3e9f0;
+  --bavli-bg: #f2f7fc;
+  --yerushalmi-bg: #fdf6ec;
+  --midrash-bg: #eef8f6;
+  --serif: "Frank Ruhl Libre", "David", serif;
+
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 36px 20px 60px;
+  color: var(--ink);
+  text-align: right;
+}
+
+/* ---------- כותרת המאמר ---------- */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.breadcrumb a {
+  color: var(--azure);
+  text-decoration: none;
+  font-weight: 500;
+}
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+.sep {
+  color: #b9c2cc;
+}
+
+.title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 2.9rem);
+  line-height: 1.15;
+  color: var(--blue);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  background: #eef3f8;
+  color: var(--blue);
+}
+.chipBavli,
+.chipYerushalmi {
+  composes: chip;
+}
+.chipBavli::before,
+.chipYerushalmi::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.chipBavli::before {
+  background: var(--blue);
+}
+.chipYerushalmi {
+  background: #fbf0e0;
+  color: #9a5a05;
+}
+.chipYerushalmi::before {
+  background: var(--orange);
+}
+
+.divider {
+  height: 1px;
+  background: var(--line);
+  margin: 26px 0 8px;
+}
+
+/* ---------- גוף המאמר (HTML מוורדפרס, אחרי lib/memuzagHtml.js) ---------- */
+.body {
+  font-size: 1.12rem;
+  line-height: 1.95;
+}
+.body p {
+  margin: 0 0 1em;
+}
+.body strong {
+  color: #0d3768;
+}
+.body a {
+  color: var(--azure);
+}
+.body sup {
+  line-height: 0;
+}
+.body sup a,
+.body a[name] {
+  text-decoration: none;
+  font-weight: 600;
+  scroll-margin-top: 130px;
+}
+/* הערות קטנות שהודבקו מוורד ב-10pt */
+.body [style*="font-size"] {
+  font-size: 0.85em !important;
+  color: var(--muted);
+}
+
+.body h2 {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  color: var(--blue);
+  margin: 2.2em 0 0.7em;
+  padding-right: 14px;
+  border-right: 4px solid var(--orange);
+  line-height: 1.3;
+}
+.body h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 2.6em 0 0.8em;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+/* ההערות שאחרי "הערות" */
+.body h3 ~ p {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #445063;
+}
+
+/* המספר שלפני כל השוואה */
+.body :global(.mz-num) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 2.2em 0 0.8em;
+  color: var(--muted);
+}
+.body :global(.mz-num)::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.body :global(.mz-num span) {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 8px;
+  border-radius: 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.body :global(.mz-num:first-child) {
+  margin-top: 0.4em;
+}
+
+/* ---------- השוואת בבלי / ירושלמי ---------- */
+.body :global(.mz-parallel) {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 0 0 1.6em;
+  background: #fff;
+  box-shadow: 0 6px 22px -14px rgba(0, 53, 110, 0.35);
+}
+.body :global(.mz-row) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.body :global(.mz-row + .mz-row) {
+  border-top: 1px solid var(--line);
+}
+.body :global(.mz-cell) {
+  padding: 16px 20px;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.85;
+}
+/* globals.css קובע Rubik לכל אלמנט; בתוך התא הכול בגופן של התא */
+.body :global(.mz-cell) * {
+  font-family: inherit;
+}
+/* בתא, כל שורה בגמרא היא פסקה נפרדת: רווח קטן יותר מבגוף המאמר */
+.body :global(.mz-cell p) {
+  margin-bottom: 0.55em;
+}
+.body :global(.mz-cell p:last-child) {
+  margin-bottom: 0;
+}
+.body :global(.mz-bavli) {
+  background: var(--bavli-bg);
+}
+.body :global(.mz-yerushalmi) {
+  background: var(--yerushalmi-bg);
+}
+.body :global(.mz-midrash) {
+  background: var(--midrash-bg);
+}
+.body :global(.mz-row:not(.mz-head) .mz-cell + .mz-cell) {
+  border-right: 1px solid var(--line);
+}
+
+.body :global(.mz-head .mz-cell) {
+  padding: 12px 20px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.body :global(.mz-head .mz-bavli) {
+  background: var(--blue);
+}
+.body :global(.mz-head .mz-yerushalmi) {
+  background: var(--orange);
+}
+.body :global(.mz-head .mz-midrash) {
+  background: var(--teal);
+}
+.body :global(.mz-label) {
+  color: #fff;
+  font-weight: 600;
+}
+
+.body :global(.mz-wide) {
+  grid-template-columns: 1fr;
+}
+.body :global(.mz-wide .mz-cell) {
+  background: #fafbfc;
+}
+.body :global(.mz-sublabel) {
+  padding: 8px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--blue);
+  background: #e9f1f9;
+}
+
+/* ---------- הבא / הקודם ---------- */
+.nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 48px 0 10px;
+}
+.navLink {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--ink);
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.navLink:hover,
+.navLink:focus-visible {
+  border-color: var(--azure);
+  box-shadow: 0 8px 24px -16px rgba(0, 83, 160, 0.6);
+  transform: translateY(-1px);
+}
+.navNext {
+  composes: navLink;
+  text-align: left;
+  grid-column: 2;
+}
+.navPrev {
+  composes: navLink;
+  grid-column: 1;
+}
+.navHint {
+  font-size: 0.85rem;
+  color: var(--orange);
+  font-weight: 600;
+}
+.navTitle {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.loader {
+  display: flex;
+  justify-content: center;
+  padding: 80px 0;
+}
+
+/* ---------- טלפון: המקורות זה מתחת לזה ---------- */
+@media (max-width: 700px) {
+  .page {
+    padding: 24px 16px 40px;
+  }
+  .body {
+    font-size: 1.06rem;
+    line-height: 1.85;
+  }
+  .body :global(.mz-row) {
+    grid-template-columns: 1fr;
+  }
+  .body :global(.mz-head) {
+    display: none;
+  }
+  .body :global(.mz-row:not(.mz-head) .mz-cell + .mz-cell) {
+    border-right: 0;
+    border-top: 1px dashed var(--line);
+  }
+  .body :global(.mz-cell) {
+    padding: 12px 16px 14px;
+    font-size: 1.12rem;
+  }
+  .body :global(.mz-cell[data-label])::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    font-family: "Rubik", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .body :global(.mz-bavli[data-label])::before {
+    color: var(--blue);
+  }
+  .body :global(.mz-yerushalmi[data-label])::before {
+    color: #b06607;
+  }
+  .body :global(.mz-midrash[data-label])::before {
+    color: var(--teal);
+  }
+  .body h2 {
+    font-size: 1.5rem;
+  }
+  .nav {
+    grid-template-columns: 1fr;
+  }
+  .navNext,
+  .navPrev {
+    grid-column: auto;
+  }
+}

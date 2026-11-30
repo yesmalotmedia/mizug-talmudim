@@ -19,10 +19,12 @@ export async function generateMetadata({ params }) {
   if (!article) return { title: "המאמר לא נמצא", robots: { index: false } };
   const title = `${articleTitle(article)} - התלמוד הממוזג`;
   // "עירובין דף נב עמוד ב (בבלי): הבבלי והירושלמי זה לצד זה. רבי אליעזר אומר..."
-  // בלי הכותרות שבראש הטבלה (מספר הדף, "בבלי", "ירושלמי פ"ד ה"ה")
+  // בלי המספר שלפני ההשוואה ובלי תוויות העמודות ("בבלי", "ירושלמי פ"ד ה"ה") — ראו lib/memuzagHtml.js
   const text = String(article.body || "")
     .replace(/<h\d[^>]*>[\s\S]*?<\/h\d>/g, " ")
-    .replace(/<td[^>]*>\s*(בבלי|ירושלמי)[^<]{0,40}<\/td>/g, " ");
+    .replace(/<div class="mz-num">[\s\S]*?<\/div>/g, " ")
+    .replace(/<span class="mz-label">[\s\S]*?<\/span>/g, " ")
+    .replace(/<div class="mz-sublabel">[\s\S]*?<\/div>/g, " ");
   const description = plainText(`${articleTitle(article)}: הבבלי והירושלמי זה לצד זה. ${plainText(text, 400)}`, 160);
   return {
     title,
