@@ -75,7 +75,7 @@
 
 ## שלב 2 (2026-11-30)
 
-מפת ש"ס (`MemuzagMap.js`, בשרת), "היום בבית המדרש" (`components/today`, `lib/jewishCalendar.js`; הדף היומי בירושלמי לפי
+מפת ש"ס (`MemuzagMap.js`, בשרת; מעליה שורת בחירה מהירה מסכת ← דף ← עמוד, `MemuzagPicker.js`), "היום בבית המדרש" (`components/today`, `lib/jewishCalendar.js`; הדף היומי בירושלמי לפי
 מחזור וילנא — בקטגוריה "דף יומי בירושלמי" יש רק 4 שיעורים מ-2024), נגן קבוע (`components/player`, מועתק ממעלות; כל השמע
 מיוטיוב), "הפינה שלי" (`/MyCorner`), קישורי ספריא (`components/reading/SefariaLinker.js`), רשימות מהשרת (`components/SeedData.js`).
 כפתור "הקדשת שיעור" (`components/elements/Modal.js`): הטופס הישן לא שלח כלום (div בלי פעולה) — גם באתר החי.

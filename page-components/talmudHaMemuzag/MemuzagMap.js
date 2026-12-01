@@ -3,6 +3,7 @@
 // כך שהמפה מופיעה מיד וגוגל רואה את כל הקישורים. הרשימה כבר ממוינת (compareMemuzag).
 import Link from "next/link";
 import { dafNumber } from "@/assets/ExtractTalmudMemuzagData";
+import MemuzagPicker from "./MemuzagPicker";
 import styles from "./MemuzagMap.module.css";
 
 const groupBy = (items, key) => {
@@ -68,6 +69,10 @@ export default function MemuzagMap({ list }) {
           <span className={styles.amudEmptySample}>ב</span> עדיין אין
         </p>
       </header>
+
+      <MemuzagPicker
+        items={list.map(({ id, talmud, masecet, daf, page }) => ({ id, talmud, masecet, daf, page }))}
+      />
 
       {masechtot.map(({ talmud, masechet, articles }) => {
         const perakim = [...groupBy(articles, (a) => a.perek || "")].sort(
