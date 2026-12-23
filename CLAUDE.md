@@ -41,12 +41,9 @@
 
 ## מצב
 
-- `main`: אתר הריאקט (Create React App), זה שבאוויר.
-- `nextjs`: המעבר לנקסט (2026-11-30). נדחף לגיטהאב, ועלה ל-Vercel באישור המשתמש:
-  **https://mizug-talmudim.vercel.app** (פרויקט `mizug-talmudim` בצוות `yesmalotmedias-projects`, כמו מעלות והזוהר).
-  - הפריסה נעשתה מהמחשב (`vercel deploy --prod`). המאגר מחובר ל-Vercel, אבל ענף הייצור שם הוא עדיין `main`
-    (אתר הריאקט). דחיפה ל-`nextjs` יוצרת רק כתובת תצוגה. לשנות ענף ייצור ל-`nextjs`, או למזג ל-`main` — באישור המשתמש.
-  - הדומיין `mizug-hatalmudim.co.il` עדיין מצביע לאתר הריאקט. כל עוד האתר לא בדומיין הסופי, הוא מקבל noindex (`proxy.js`).
+- `main` = `nextjs` = אתר הנקסט (מוזג ב-2026-12-23 באישור המשתמש; אתר הריאקט נשמר בתגית `react-site-final`).
+  פרויקט Vercel `mizug-talmudim` בצוות `yesmalotmedias-projects`; ענף הייצור `main`, כלומר דחיפה ל-`main` מעלה לאוויר.
+  שני הדומיינים מחוברים לפרויקט; `mizug-hatalmudim.co.il` מפנה (308) ל-www. noindex לכל כתובת שאינה www (`proxy.js`).
 - תוקן במעבר: שמות הרבנים נלקחים מוורדפרס (היה באג: `break` חסר, ושני רבנים חסרים); מיון התלמוד הממוזג
   לפי סדר הש"ס, דף בגימטריה ועמוד; כניסה לאתר מורידה כ-250KB במקום כ-14MB; נמחקו Firebase ו-`/Admin`.
 
@@ -80,11 +77,12 @@
 מיוטיוב), "הפינה שלי" (`/MyCorner`), קישורי ספריא (`components/reading/SefariaLinker.js`), רשימות מהשרת (`components/SeedData.js`).
 כפתור "הקדשת שיעור" (`components/elements/Modal.js`): הטופס הישן לא שלח כלום (div בלי פעולה) — גם באתר החי.
 
-## מעבר הדומיין (מוכן, ממתין לאישור — המשתמש אמר "עוד לא", 2026-11-30)
+## מעבר הדומיין (2026-12-23: צעדים 1–2 נעשו; ממתין לשינוי ה-DNS אצל המשתמש)
 
-- DNS ב-SitesDepot (`ns1/ns2.sitesdepot.com`), אין לנו גישה. האתר החי: Plesk ב-`49.12.7.136`; `mizug-hatalmudim.co.il` מפנה ל-www.
+- DNS ב-SitesDepot/אינטרוויזיה (`ns1/ns2.sitesdepot.com`). למשתמש יש גישה: domain.internic.co.il → הדומיין → רשומות. האתר החי: Plesk ב-`49.12.7.136`; `mizug-hatalmudim.co.il` מפנה ל-www.
 - מייל: `MX → mail.mizug-hatalmudim.co.il`, ו-`mail` היא רשומת A נפרדת ל-`49.12.7.136`. **לא לגעת בהן.** אין SPF/DMARC.
 - הצעדים: (1) מיזוג `nextjs` ל-`main` (2) הוספת `www.mizug-hatalmudim.co.il` ו-`mizug-hatalmudim.co.il` לפרויקט ב-Vercel
-  (3) המשתמש משנה ב-SitesDepot: `A @ → 76.76.21.21`, ו-`www` ל-`CNAME cname.vercel-dns.com` (לבדוק מול מה ש-Vercel מציג)
+  (3) המשתמש משנה: `A @` → שתי רשומות `216.198.79.1` ו-`64.29.17.1` (מה ש-Vercel ממליץ; `76.76.21.21` הישנה עובדת גם),
+  `www` → `CNAME 7cd64765bd90d7bd.vercel-dns-017.com.`, ו-`ftp` (היום CNAME לדומיין) → `A 49.12.7.136`. ה-TTL היום 86400
   (4) בדיקה: האתר, ה-noindex נעלם בדומיין הסופי (`proxy.js`), מפת אתר ב-Search Console.
 - חזרה אחורה: להחזיר את שתי הרשומות ל-`49.12.7.136`.
