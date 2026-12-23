@@ -28,6 +28,10 @@ const pagesList = [
     path: "/Publishing",
   },
   {
+    name: "חיפוש",
+    path: "/Search",
+  },
+  {
     name: "הפינה שלי",
     path: "/MyCorner",
   },

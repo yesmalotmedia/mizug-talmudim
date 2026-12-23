@@ -86,3 +86,15 @@
   `www` → `CNAME 7cd64765bd90d7bd.vercel-dns-017.com.`, ו-`ftp` (היום CNAME לדומיין) → `A 49.12.7.136`. ה-TTL היום 86400
   (4) בדיקה: האתר, ה-noindex נעלם בדומיין הסופי (`proxy.js`), מפת אתר ב-Search Console.
 - חזרה אחורה: להחזיר את שתי הרשומות ל-`49.12.7.136`.
+
+## חיפוש חכם (2026-12-23, אפשרות 1 — לפי החיפוש של הזוהר)
+
+- `/Search` (בתפריט "חיפוש"; noindex). חיפוש לפי משמעות + מילים מדויקות, ב-373 מאמרי התלמוד הממוזג וב-223 השיעורים
+  (לשיעורים בלי טקסט: רק כותרת ורב). מקום בש"ס ("ברכות ב ע"א", "עירובין נב:", "שבת דף ק") נותן קישור ישיר.
+- Voyage `voyage-4` (1024) + Supabase של הישיבה (`yesmalot-transcriptions`, אותו חשבון כמו הזוהר): טבלה `mizug_chunks`,
+  פונקציות `match_mizug_chunks` (שירות בלבד) ו-`search_mizug` (anon). ה-SQL: `scripts/search/mizug-search.sql` (הורץ ידנית בעורך).
+- `lib/search.js` (פירוק לקטעים של כ-150 מילים, Voyage, Supabase), `app/api/search` (חיפוש), `app/api/search/reindex`
+  (עדכון: משווה `modified_gmt` מוורדפרס, מוחק מה שנמחק; Vercel Cron כל יום ב-03:00 UTC, `Authorization: Bearer $CRON_SECRET`).
+  בנייה ראשונה: 597 פריטים, כ-1.5 מיליון טוקנים של Voyage.
+- קישור לתוצאה = הדף + `#:~:text=` (הדפדפן גולל לקטע). לכן `ScrollToTop` לא גולל לראש הדף בטעינה הראשונה.
+- משתני סביבה: `VOYAGE_API_KEY`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `CRON_SECRET` (ב-`.env.local` וב-Vercel).

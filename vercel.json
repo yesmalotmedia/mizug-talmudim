@@ -1,0 +1,3 @@
+{
+  "crons": [{ "path": "/api/search/reindex", "schedule": "0 3 * * *" }]
+}
