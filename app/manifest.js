@@ -1,7 +1,7 @@
 export default function manifest() {
   return {
-    name: "צדקו יחדיו - בית מדרש לאיחוד התלמודים",
-    short_name: "צדקו יחדיו",
+    name: "יוסף יהודה - בית מדרש לאיחוד התלמודים",
+    short_name: "יוסף יהודה",
     lang: "he",
     dir: "rtl",
     start_url: "/",

@@ -53,14 +53,14 @@ const HeroHomePage = () => {
   // functions
   const deskTopTitle = (
     <div style={styles.text}>
-      <span style={styles.orangeText}>צדקו יחדיו</span> <br /> בית מדרש לאיחוד
+      <span style={styles.orangeText}>יוסף יהודה</span> <br /> בית מדרש לאיחוד
       <br /> התלמודים
     </div>
   );
 
   const mobileTitle = (
     <div style={styles.text}>
-      <span style={styles.orangeText}>צדקו יחדיו</span> <br /> בית מדרש <br />{" "}
+      <span style={styles.orangeText}>יוסף יהודה</span> <br /> בית מדרש <br />{" "}
       לאיחוד התלמודים
     </div>
   );

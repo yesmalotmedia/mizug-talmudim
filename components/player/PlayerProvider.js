@@ -205,8 +205,8 @@ export default function PlayerProvider({ children }) {
     if (!lesson || !("mediaSession" in navigator)) return;
     navigator.mediaSession.metadata = new window.MediaMetadata({
       title: lesson.title,
-      artist: lesson.rabbiName || "צדקו יחדיו",
-      album: "צדקו יחדיו – בית מדרש לאיחוד התלמודים",
+      artist: lesson.rabbiName || "יוסף יהודה",
+      album: "יוסף יהודה – בית מדרש לאיחוד התלמודים",
       artwork: lesson.thumbnail ? [{ src: lesson.thumbnail, sizes: "480x360", type: "image/jpeg" }] : [],
     });
     const ms = navigator.mediaSession;

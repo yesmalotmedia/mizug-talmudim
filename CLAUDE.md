@@ -1,4 +1,4 @@
-# מיזוג התלמודים — צדקו יחדיו
+# מיזוג התלמודים — יוסף יהודה
 
 האתר של בית המדרש לאיחוד התלמודים: www.mizug-hatalmudim.co.il.
 גיטהאב: `yesmalotmedia/mizug-talmudim` (ציבורי). התיקייה: `C:\Users\user\Downloads\מיזוג התלמודים`.

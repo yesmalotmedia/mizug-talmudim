@@ -54,7 +54,7 @@ export default function Socials() {
       </div> */}
       <div style={styles.wrapper} onClick={handleYoutubeClick}>
         <img style={styles.img} src="footerImages/youtube.png"></img>
-        <p style={styles.label}>שיעורי צדקו יחדיו ביוטיוב</p>
+        <p style={styles.label}>שיעורי יוסף יהודה ביוטיוב</p>
       </div>
     </>
   );
