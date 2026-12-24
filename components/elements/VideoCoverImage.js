@@ -16,6 +16,7 @@ function VideoCoverImage({ url, videoId, title, rabbiName, linked = true }) {
 
   // Function to extract YouTube video ID from the URL
   const getYouTubeVideoId = (url) => {
+    if (!url) return null; // שיעור בלי סרטון (טקסט או שמע בלבד)
     try {
       const urlParts = url?.split("/");
       const lastPart = urlParts[urlParts?.length - 1];
