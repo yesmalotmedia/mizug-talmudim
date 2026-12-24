@@ -98,3 +98,11 @@
   בנייה ראשונה: 597 פריטים, כ-1.5 מיליון טוקנים של Voyage.
 - קישור לתוצאה = הדף + `#:~:text=` (הדפדפן גולל לקטע). לכן `ScrollToTop` לא גולל לראש הדף בטעינה הראשונה.
 - משתני סביבה: `VOYAGE_API_KEY`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `CRON_SECRET` (ב-`.env.local` וב-Vercel).
+
+## משוב מהאתר (2026-12-24)
+
+- כפתור "משוב" שומר בטבלה `mizug_feedback` ב-Supabase (`app/api/feedback`, SQL: `scripts/feedback/feedback.sql`),
+  ובמקביל ממשיך לשלוח מייל ב-EmailJS.
+- **איך עובדים (החלטת המשתמש):** אין בדיקה אוטומטית ואין תיקונים מעצמם. פעם בשבוע בערך המשתמש מבקש לעבור על הכול:
+  `node scripts/feedback/read.mjs` (חדש) או `all`, ואז דוח: מה נכתב, מה ההצעה לכל משוב (תיקון / שאלה / לא רלוונטי).
+  מחליטים יחד, ורק אז מתקנים. אחרי הטיפול: `node scripts/feedback/read.mjs mark <id> <fixed|asked|done|ignored> "הערה"`.

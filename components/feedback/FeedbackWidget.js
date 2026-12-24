@@ -1,6 +1,6 @@
 "use client";
 // משוב מתוך האתר (כמו באתר ישיבת מעלות): לשונית בצד המסך, חלון קטן.
-// נשלח ב-EmailJS לאותה תיבה כמו טופס צור קשר (page-components/contact/Form.js), בלי שרת.
+// נשמר בטבלה mizug_feedback (app/api/feedback), ונשלח גם ב-EmailJS לאותה תיבה כמו טופס צור קשר.
 // הכתובת של הדף והמכשיר נשלחים אוטומטית, כדי שאפשר יהיה לשחזר תקלה.
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -81,20 +81,31 @@ export default function FeedbackWidget() {
     }
     const typeLabel = TYPES.find((t) => t.value === type)?.label || type;
     const zoom = getComputedStyle(document.documentElement).getPropertyValue("--a11y-zoom").trim() || "1";
-    try {
-      await emailjs.send(
-        EMAILJS.service,
-        EMAILJS.template,
-        {
-          user_name: name || "(ללא שם)",
-          user_email: contact || "(לא נמסר)",
-          lesson_name: `משוב על האתר (${typeLabel}): ${document.title}`,
-          message: `${message}\n\n---\nסוג: ${typeLabel}\nדף: ${location.href}\nמסך: ${window.innerWidth}x${window.innerHeight}, הגדלה ${zoom}\nדפדפן: ${navigator.userAgent}`,
-        },
-        EMAILJS.publicKey
-      );
+    const screen = `${window.innerWidth}x${window.innerHeight}, הגדלה ${zoom}`;
+    // נשמר במסד הנתונים (app/api/feedback) ונשלח במייל, במקביל. מספיק שאחד מהם יצליח.
+    const saved = fetch("/api/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type, message, name, contact, page: location.href, pageTitle: document.title, screen }),
+    }).then((r) => {
+      if (!r.ok) throw new Error("השמירה נכשלה");
+    });
+    const mailed = emailjs.send(
+      EMAILJS.service,
+      EMAILJS.template,
+      {
+        user_name: name || "(ללא שם)",
+        user_email: contact || "(לא נמסר)",
+        lesson_name: `משוב על האתר (${typeLabel}): ${document.title}`,
+        message: `${message}\n\n---\nסוג: ${typeLabel}\nדף: ${location.href}\nמסך: ${screen}\nדפדפן: ${navigator.userAgent}`,
+      },
+      EMAILJS.publicKey
+    );
+    const results = await Promise.allSettled([saved, mailed]);
+    if (results.some((r) => r.status === "fulfilled")) {
       setStatus("sent");
-    } catch (err) {
+    } else {
+      const err = results[1].reason;
       setStatus("error");
       setError(err?.text || err?.message || "השליחה נכשלה. נסו שוב בעוד רגע.");
     }
