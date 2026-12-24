@@ -64,7 +64,15 @@ const LastLessons = () => {
     },
   };
 
+  // הדף היומי בירושלמי: כל השיעורים נמצאים בערוץ היוטיוב של הרב מנחם ויצמן (באתר יש רק מעטים).
+  // בקשת בעל האתר, 2026-12-24.
+  const DAF_YOMI_CHANNEL = "https://www.youtube.com/@dafyomiyerushalmi";
+
   const handleClick = (categoryId) => {
+    if (categoryId === 5) {
+      window.open(DAF_YOMI_CHANNEL, "_blank", "noopener,noreferrer");
+      return;
+    }
     const categoryName = categoryNames[categoryId];
     setlessonsFilter({ category: categoryName });
     navigate(`/BeitHamidrash`);

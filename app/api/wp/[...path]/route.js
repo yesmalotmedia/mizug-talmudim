@@ -14,7 +14,7 @@ export async function GET(request, { params }) {
   if (!ALLOWED.has(path[0]) || path.length > 2) return Response.json({ error: "not found" }, { status: 404 });
 
   const url = `${WP_API}/${path.map(encodeURIComponent).join("/")}${request.nextUrl.search}`;
-  let res = await fetch(url, { next: { revalidate }, signal: AbortSignal.timeout(20000) }).catch(() => null);
+  let res = await fetch(url, { next: { revalidate, tags: ["wp"] }, signal: AbortSignal.timeout(20000) }).catch(() => null);
   // תשובת שגיאה לא נשארת במטמון: ניסיון נוסף אחד, בלי מטמון
   if (!res?.ok) res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(20000) }).catch(() => null);
   if (!res?.ok) {

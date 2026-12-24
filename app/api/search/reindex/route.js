@@ -2,6 +2,7 @@
 // ומעבד מחדש רק מאמרים ושיעורים שנוספו או השתנו (ומוחק את מה שנמחק מוורדפרס).
 // Vercel Cron קורא לכאן פעם ביום (vercel.json) עם Authorization: Bearer $CRON_SECRET.
 // הבנייה הראשונה: אותה קריאה שוב ושוב עד ש-remaining = 0 (?limit= קובע כמה פריטים בכל קריאה).
+import { revalidateTag } from "next/cache";
 import { getAll, getOne, getRabbies } from "@/lib/wp";
 import ExtractPostsData from "@/assets/extractPostsData";
 import { formatMemuzagBody } from "@/lib/memuzagHtml";
@@ -62,6 +63,10 @@ export async function GET(request) {
   const started = Date.now();
   const limit = Math.min(Number(new URL(request.url).searchParams.get("limit")) || 40, 400);
   const db = supabase("service");
+
+  // פעם ביום: כל האתר מקבל מחדש את הנתונים מוורדפרס (מטמון התגית "wp"), וגם ההשוואה כאן נעשית מול נתונים טריים.
+  // נוסף כי תיקון בוורדפרס לא הופיע באתר יותר מיום (מאמר 1383, 2026-12-24). רענון ידני: app/api/revalidate
+  revalidateTag("wp", { expire: 0 });
 
   const [memuzag, posts, rabbies, have] = await Promise.all([
     getAll("memuzag?_fields=id,modified_gmt"),
