@@ -12,6 +12,10 @@ const pagesList = [
     path: "/TalmudHaMemuzag",
   },
   {
+    name: "דף יומי",
+    path: "/DafYomi",
+  },
+  {
     name: "צרו קשר",
     path: "/Contact",
   },
