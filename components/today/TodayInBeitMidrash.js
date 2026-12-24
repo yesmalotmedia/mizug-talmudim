@@ -27,11 +27,11 @@ export default async function TodayInBeitMidrash() {
 
         <div className={styles.items}>
           {today.yerushalmi && (
-            <a className={`${styles.item} ${styles.yerushalmi}`} href={today.yerushalmi.url} target="_blank" rel="noopener noreferrer">
+            <Link className={`${styles.item} ${styles.yerushalmi}`} href="/DafYomi">
               <span className={styles.kicker}>הדף היומי בירושלמי</span>
               <span className={styles.value}>{today.yerushalmi.label}</span>
-              <span className={styles.action}>ללמוד בספריא ↗</span>
-            </a>
+              <span className={styles.action}>לשיעור של הרב מנחם ויצמן ←</span>
+            </Link>
           )}
 
           {memuzag ? (

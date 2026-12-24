@@ -1,0 +1,185 @@
+/* הדף היומי בירושלמי: אותה שפה כמו דף החיפוש והתלמוד הממוזג */
+.page {
+  --blue: #0053a0;
+  --azure: #26abdf;
+  --orange: #e07f0a;
+  --ink: #1d2a3a;
+  --muted: #6b7684;
+  --line: #e3e9f0;
+  --serif: "Frank Ruhl Libre", "David", serif;
+
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 150px 20px 70px; /* מתחת לפס העליון הקבוע */
+  color: var(--ink);
+  text-align: right;
+}
+
+.head {
+  margin-bottom: 6px;
+}
+.kicker {
+  color: var(--orange);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem);
+  color: var(--blue);
+}
+.badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fff3e3;
+  color: var(--orange);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.lead {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.extra {
+  margin-top: 18px;
+  font-size: 1.05rem;
+  color: var(--blue);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+}
+.navLink {
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+.navLink:hover {
+  border-color: var(--azure);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 18px;
+}
+.links a {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+.links a:hover {
+  text-decoration: underline;
+}
+.links .today {
+  color: var(--orange);
+}
+
+.picker {
+  margin-top: 40px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 14px 34px -28px rgba(0, 40, 90, 0.55);
+}
+.pickerTitle {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: var(--blue);
+}
+.masechtot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.chip {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.98rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.chip:hover {
+  border-color: var(--azure);
+  color: var(--blue);
+}
+.active {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+.active:hover {
+  color: #fff;
+}
+
+.dafimTitle {
+  margin-top: 22px;
+  font-size: 1.1rem;
+  color: var(--blue);
+}
+.dafim {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+.daf {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.daf:hover {
+  border-color: var(--azure);
+  color: var(--blue);
+}
+.todayDaf {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+.current {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+.current:hover {
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding-top: 120px;
+  }
+  .picker {
+    padding: 18px 14px;
+  }
+  .navLink {
+    padding: 9px 14px;
+    font-size: 0.95rem;
+  }
+}

@@ -33,13 +33,11 @@ const LastLessons = () => {
     5: useCategoryNameById(5),
   };
 
-  // הדף היומי בירושלמי: כל השיעורים נמצאים בערוץ היוטיוב של הרב מנחם ויצמן (באתר יש רק מעטים).
+  // הדף היומי בירושלמי: כל השיעורים של הרב מנחם ויצמן מהערוץ שלו, בדף /DafYomi (באתר עצמו יש רק מעטים).
   // בקשת בעל האתר, 2026-12-24.
-  const DAF_YOMI_CHANNEL = "https://www.youtube.com/@dafyomiyerushalmi";
-
   const handleClick = (categoryId) => {
     if (categoryId === 5) {
-      window.open(DAF_YOMI_CHANNEL, "_blank", "noopener,noreferrer");
+      navigate("/DafYomi");
       return;
     }
     const categoryName = categoryNames[categoryId];

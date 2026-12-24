@@ -4,7 +4,7 @@ import { getMemuzagList, getLessonList, getNewsList } from "@/lib/wp";
 
 export const revalidate = 3600;
 
-const STATIC_ROUTES = ["", "/TalmudHaMemuzag", "/BeitHamidrash", "/WhatsNew", "/About", "/Publishing", "/Terumot", "/Contact", "/accessibility"];
+const STATIC_ROUTES = ["", "/TalmudHaMemuzag", "/BeitHamidrash", "/DafYomi", "/WhatsNew", "/About", "/Publishing", "/Terumot", "/Contact", "/accessibility"];
 
 export default async function sitemap() {
   const [memuzag, lessons, news] = await Promise.all([
