@@ -24,7 +24,7 @@ const Footer = () => {
       position: "relative",
     },
     footerItemWrapper: {
-      paddingTop: responsive("50vh", "20vh", "30vh"),
+      paddingTop: responsive("clamp(170px, 16vw, 280px)", "160px", "150px"), // היה 50vh: רווח ריק גדול מעל התחתית
       maxWidth: "80%",
       display: "flex",
       justifyContent: "center",
@@ -44,7 +44,7 @@ const Footer = () => {
       display: "flex",
       flexWrap: "wrap",
       gap: "10px",
-      width: responsive(600, "100%", "10%"),
+      width: responsive(700, "100%", "10%"),
     },
     footerMenuItem: {
       flex: "1 1 calc(25% - 10px)",

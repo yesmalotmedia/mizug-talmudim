@@ -26,14 +26,13 @@ export default function FooterMenu({ data }) {
     },
     menuColumnContainer: {
       display: "flex",
-      flexWrap: "wrap",
+      flexWrap: responsive("nowrap", "wrap", "wrap"), // במחשב: שלוש העמודות בשורה אחת
       gap: "30px",
       width: responsive("100%", "100%", "300px"),
       paddingRight: responsive(0, 130, 0),
     },
     menuColumn: {
-      flex: "1 1 26%",
-      minWidth: "16%",
+      flex: "0 0 auto", // כל עמודה ברוחב הקישור הארוך שלה
     },
     arrow: {
       height: responsive("0.8rem", "1rem", "0.6rem"),
@@ -58,6 +57,7 @@ export default function FooterMenu({ data }) {
     links: (isHovered) => ({
       fontSize: responsive("1.2rem", "1.7rem", "1.1rem"),
       textDecoration: "none",
+      whiteSpace: "nowrap", // "בית המדרש", "התלמוד הממוזג" בשורה אחת
       color: isHovered ? colors.orange : colors.white,
     }),
   };

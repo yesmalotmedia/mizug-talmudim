@@ -1,0 +1,50 @@
+/* ציטוט מתחלף על רקע הספר הפתוח */
+.section {
+  position: relative;
+  padding: clamp(40px, 5vw, 70px) 20px clamp(120px, 14vw, 210px);
+  overflow: hidden;
+  text-align: center;
+}
+.bg {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(1100px, 130%);
+  height: auto;
+  opacity: 0.55;
+  /* בלי קצוות חדים לתמונה */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+.quote {
+  max-width: 900px;
+  min-height: 6em; /* מקום קבוע: הדף לא קופץ כשהציטוט מתחלף */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  color: #0053a0;
+  font-size: clamp(1.3rem, 1rem + 1.1vw, 1.9rem);
+  animation: fadeInOut 10s infinite;
+}
+.text {
+  font-weight: 600;
+  line-height: 1.45;
+}
+.source {
+  font-weight: 300;
+  font-size: 0.85em;
+}
+@keyframes fadeInOut {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quote { animation: none; }
+}

@@ -1,0 +1,46 @@
+/* "שיעורים אחרונים": כרטיס שעולה על תחתית התמונה הראשית (margin שלילי, לא transform - כדי שלא יישאר רווח) */
+.section {
+  position: relative;
+  z-index: 5;
+  width: min(1200px, 92%);
+  margin: -150px auto 0;
+  padding: 26px clamp(18px, 3vw, 40px) 36px;
+  background: #f0f8ff;
+  border-radius: 40px;
+  box-shadow: 0 12px 34px rgba(0, 45, 95, 0.1);
+}
+.title {
+  margin: 0 0 22px;
+  text-align: center;
+  color: #0053a0;
+  font-weight: 600;
+  font-size: clamp(1.3rem, 1rem + 1vw, 1.8rem);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 32px);
+  align-items: start;
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.loader {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+@media (max-width: 900px) {
+  .section {
+    margin-top: -90px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 480px;
+    margin: 0 auto;
+    gap: 26px;
+  }
+}

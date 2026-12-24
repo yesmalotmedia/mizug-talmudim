@@ -1,6 +1,6 @@
 .wrap {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1200px; /* באותו רוחב כמו "שיעורים אחרונים" */
   margin: 0 auto;
   padding: 0 16px;
   position: relative;

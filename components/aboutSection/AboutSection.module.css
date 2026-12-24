@@ -1,0 +1,51 @@
+/* "אין תורה כתורת ארץ ישראל": פס טורקיז עם קשת למעלה. הספר והכותרת במרכז, הטקסט בכרטיס מתחתיהם */
+.section {
+  position: relative;
+  margin-top: 70px;
+  padding: clamp(70px, 8vw, 120px) 0;
+  background: #21b5c4;
+  border-radius: 50% 50% 0 0 / 70px 70px 0 0;
+}
+.inner {
+  width: min(920px, 92%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(22px, 3vw, 36px);
+}
+.titleBlock {
+  text-align: center;
+  color: #fff;
+}
+.book {
+  width: clamp(130px, 14vw, 190px);
+  height: auto;
+  display: block;
+  margin: 0 auto 6px;
+}
+.title {
+  margin: 0;
+  font-size: clamp(2rem, 1.3rem + 2vw, 3rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.card {
+  background: #fff;
+  border-radius: 36px;
+  box-shadow: 0 14px 40px rgba(0, 60, 90, 0.16);
+  padding: clamp(24px, 4vw, 52px);
+  color: #0053a0;
+  font-weight: 500;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  line-height: 1.85;
+  text-align: start;
+}
+@media (max-width: 900px) {
+  .section {
+    border-radius: 50% 50% 0 0 / 40px 40px 0 0;
+  }
+  .card {
+    border-radius: 26px;
+  }
+}

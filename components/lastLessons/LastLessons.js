@@ -7,6 +7,7 @@ import { useNavigate } from "@/lib/router";
 import { useCategoryNameById } from "../../assets/useCategories";
 import LoaderAnimation from "../elements/LoaderAnimation";
 import bgColors from "../../styles/bg-colors";
+import styles from "./LastLessons.module.css";
 
 const LastLessons = () => {
   const navigate = useNavigate();
@@ -32,38 +33,6 @@ const LastLessons = () => {
     5: useCategoryNameById(5),
   };
 
-  const styles = {
-    container: {
-      width: responsive("80%", "80%", "90%"),
-      maxWidth: responsive(1400, 900, 600),
-      margin: "auto",
-      backgroundColor: "#f0f8ff", // Example bg-color
-      borderRadius: 50,
-      transform: responsive(
-        "translateY(-265px)",
-        "translateY(-400px)",
-        "translateY(-250px)"
-      ),
-      display: "flex",
-      flexDirection: responsive("row", "column", "column"),
-      padding: 41,
-      justifyContent: "space-between",
-      zIndex: 100,
-    },
-    title: {
-      position: "absolute",
-      left: "50%",
-      top: 10,
-      transform: "translateX(-50%)",
-      color: colors.darkBlue,
-      fontWeight: 600,
-      fontSize: responsive("1.8rem", "1.4rem", "1.3rem"),
-    },
-    img: {
-      margin: responsive(20, 10, 2),
-    },
-  };
-
   // הדף היומי בירושלמי: כל השיעורים נמצאים בערוץ היוטיוב של הרב מנחם ויצמן (באתר יש רק מעטים).
   // בקשת בעל האתר, 2026-12-24.
   const DAF_YOMI_CHANNEL = "https://www.youtube.com/@dafyomiyerushalmi";
@@ -79,7 +48,7 @@ const LastLessons = () => {
   };
 
   const lastVideosElements = parsedLastVideos?.map((video, index) => (
-    <div key={index} style={styles.img}>
+    <div key={index} className={styles.item}>
       {loadingLastLessons ? (
         <LoaderAnimation isLoading={loadingLastLessons} color={colors.orange} />
       ) : (
@@ -103,21 +72,24 @@ const LastLessons = () => {
         borderRadius={50}
         width={"100%"}
         arrow={true}
-        margin={"10px 0 0 0"}
         onClick={() => handleClick(index === 0 ? 19 : index === 1 ? 18 : 5)}
       />
     </div>
   ));
 
   return (
-    <div style={styles.container}>
-      <div style={styles.title}>שיעורים אחרונים</div>
+    <section className={styles.section} aria-labelledby="last-lessons-title">
+      <h2 id="last-lessons-title" className={styles.title}>
+        שיעורים אחרונים
+      </h2>
       {loadingLastLessons ? (
-        <LoaderAnimation isLoading={loadingLastLessons} color={colors.orange} />
+        <div className={styles.loader}>
+          <LoaderAnimation isLoading={loadingLastLessons} color={colors.orange} />
+        </div>
       ) : (
-        lastVideosElements
+        <div className={styles.grid}>{lastVideosElements}</div>
       )}
-    </div>
+    </section>
   );
 };
 
